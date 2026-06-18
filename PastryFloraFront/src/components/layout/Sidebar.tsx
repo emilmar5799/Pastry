@@ -13,7 +13,13 @@ import {
   BriefcaseIcon,
   ClockIcon,
   DocumentChartBarIcon,
-  GiftIcon
+  GiftIcon,
+  FireIcon,
+  TruckIcon,
+  ArchiveBoxIcon,
+  BanknotesIcon,
+  ListBulletIcon,
+  PresentationChartBarIcon
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../../hooks/useAuth'
 
@@ -56,6 +62,27 @@ const hrMenu = [
   { label: 'Nóminas', path: '/hr/payroll', roles: ['ADMIN', 'SUPERVISOR'], icon: DocumentChartBarIcon },
 ]
 
+// Submenu Producción
+const productionMenu = [
+  { label: 'Horno', path: '/production/oven', roles: ['ADMIN', 'SUPERVISOR', 'PANADERO'], icon: FireIcon },
+  { label: 'Distribución', path: '/production/distribution', roles: ['ADMIN', 'SUPERVISOR'], icon: TruckIcon },
+  { label: 'Inventario', path: '/production/inventory', roles: ['ADMIN', 'SUPERVISOR'], icon: ArchiveBoxIcon },
+]
+
+// Submenu Finanzas
+const financeMenu = [
+  { label: 'Panel Financiero', path: '/finance/dashboard', roles: ['ADMIN', 'CONTADOR'], icon: BanknotesIcon },
+  { label: 'Compras Insumos', path: '/finance/purchases', roles: ['ADMIN', 'CONTADOR'], icon: ShoppingCartIcon },
+  { label: 'Transacciones', path: '/finance/transactions', roles: ['ADMIN', 'CONTADOR'], icon: ListBulletIcon },
+]
+
+// Submenu Gerencia
+const managementMenu = [
+  { label: 'Dashboard Ejecutivo', path: '/management/dashboard', roles: ['ADMIN'], icon: PresentationChartBarIcon },
+]
+
+type SubMenu = { label: string; path: string; roles: string[]; icon: React.FC<{className?: string}> }
+
 export default function Sidebar({ isOpen, onClose }: Props) {
   const { role } = useAuth()
   
@@ -68,9 +95,57 @@ export default function Sidebar({ isOpen, onClose }: Props) {
       'ADMIN': 'Administrador',
       'SUPERVISOR': 'Supervisor',
       'REFILL': 'Rellenador',
-      'USER': 'Usuario'
+      'USER': 'Usuario',
+      'CONTADOR': 'Contador',
+      'PANADERO': 'Panadero',
+      'DECORADOR': 'Decorador',
     }
     return rolesMap[role] || role
+  }
+
+  const renderSubMenu = (title: string, items: SubMenu[]) => {
+    const visible = items.filter(item => item.roles.includes(role || ''))
+    if (visible.length === 0) return null
+    return (
+      <>
+        <div className="px-2 mt-6 mb-3 pt-4 border-t border-white/10">
+          <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
+            {title}
+          </p>
+        </div>
+        {visible.map(item => {
+          const Icon = item.icon
+          return (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              onClick={() => {
+                if (window.innerWidth < 768) onClose()
+              }}
+              className={({ isActive }) =>
+                `group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
+                  isActive 
+                    ? 'bg-gradient-to-r from-primary/20 to-primary/10 border-l-4 border-primary shadow-lg' 
+                    : 'hover:bg-white/5 hover:pl-5'
+                }`
+              }
+            >
+              {({ isActive }) => (
+                <>
+                  <div className={`p-2 rounded-lg ${isActive ? 'bg-primary' : 'bg-white/10 group-hover:bg-primary/30'}`}>
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span className="font-medium">{item.label}</span>
+                  {isActive && (
+                    <div className="ml-auto w-2 h-2 bg-primary rounded-full animate-pulse" />
+                  )}
+                </>
+              )}
+            </NavLink>
+          )
+        })}
+      </>
+    )
   }
 
   return (
@@ -174,48 +249,10 @@ export default function Sidebar({ isOpen, onClose }: Props) {
                 )
               })}
 
-              {/* Sección RRHH */}
-              {hrMenu.some(item => item.roles.includes(role || '')) && (
-                <>
-                  <div className="px-2 mt-6 mb-3 pt-4 border-t border-white/10">
-                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider">
-                      Recursos Humanos
-                    </p>
-                  </div>
-                  {hrMenu.map(item => {
-                    if (!item.roles.includes(role || '')) return null
-                    const Icon = item.icon
-                    return (
-                      <NavLink
-                        key={item.path}
-                        to={item.path}
-                        onClick={() => {
-                          if (window.innerWidth < 768) onClose()
-                        }}
-                        className={({ isActive }) =>
-                          `group flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 ${
-                            isActive 
-                              ? 'bg-gradient-to-r from-primary/20 to-primary/10 border-l-4 border-primary shadow-lg' 
-                              : 'hover:bg-white/5 hover:pl-5'
-                          }`
-                        }
-                      >
-                        {({ isActive }) => (
-                          <>
-                            <div className={`p-2 rounded-lg ${isActive ? 'bg-primary' : 'bg-white/10 group-hover:bg-primary/30'}`}>
-                              <Icon className="w-5 h-5" />
-                            </div>
-                            <span className="font-medium">{item.label}</span>
-                            {isActive && (
-                              <div className="ml-auto w-2 h-2 bg-primary rounded-full animate-pulse" />
-                            )}
-                          </>
-                        )}
-                      </NavLink>
-                    )
-                  })}
-                </>
-              )}
+              {renderSubMenu('Recursos Humanos', hrMenu)}
+              {renderSubMenu('Producción', productionMenu)}
+              {renderSubMenu('Finanzas', financeMenu)}
+              {renderSubMenu('Gerencia', managementMenu)}
             </>
           ) : role ? (
             <div className="text-center p-6">
@@ -239,10 +276,10 @@ export default function Sidebar({ isOpen, onClose }: Props) {
           <div className="bg-black/20 rounded-lg p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs text-gray-400">Versión</span>
-              <span className="text-xs font-medium text-white">1.0.0</span>
+              <span className="text-xs font-medium text-white">2.0.0</span>
             </div>
             <div className="h-1 w-full bg-gray-800 rounded-full overflow-hidden">
-              <div className="h-full bg-primary w-3/4 animate-pulse"></div>
+              <div className="h-full bg-primary w-full"></div>
             </div>
             <p className="text-xs text-center text-gray-400 mt-3">
               © {new Date().getFullYear()} Pastelería Flora

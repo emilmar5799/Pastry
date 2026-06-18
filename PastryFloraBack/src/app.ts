@@ -14,6 +14,9 @@ import reportRoutes from './routes/report.routes';
 import branchRoutes from './routes/branch.routes';
 import customerRoutes from './routes/customer.routes';
 import hrRoutes from './routes/hr.routes';
+import productionRoutes from './routes/production.routes';
+import financeRoutes from './routes/finance.routes';
+import managementRoutes from './routes/management.routes';
 
 const app = express();
 
@@ -54,6 +57,15 @@ app.use('/api/hr', hrRoutes);
 // NEW ENDPOINTS
 app.use('/api/branches', branchRoutes);
 app.use('/api/customers', customerRoutes);
+
+//  PRODUCTION MODULE
+app.use('/api/production', productionRoutes);
+
+//  FINANCE MODULE
+app.use('/api/finance', financeRoutes);
+
+//  MANAGEMENT MODULE (GERENCIA)
+app.use('/api/management', managementRoutes);
 
 //  Health check
 app.get('/health', (_, res) => {

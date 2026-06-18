@@ -25,6 +25,19 @@ import Employees from '../pages/hr/Employees'
 import AttendancePage from '../pages/hr/Attendance'
 import PayrollPage from '../pages/hr/Payroll'
 
+// Production Module
+import OvenBatches from '../pages/production/OvenBatches'
+import Distribution from '../pages/production/Distribution'
+import BranchInventory from '../pages/production/BranchInventory'
+
+// Finance Module
+import FinanceDashboard from '../pages/finance/FinanceDashboard'
+import SupplyPurchases from '../pages/finance/SupplyPurchases'
+import Transactions from '../pages/finance/Transactions'
+
+// Management Module
+import ManagementDashboard from '../pages/management/ManagementDashboard'
+
 import Login from '../pages/auth/Login'
 import NotFound from '../pages/NotFound'
 
@@ -93,10 +106,6 @@ export default function AppRouter() {
           path="/products"
           element={<ProtectedRoute allowedRoles={['ADMIN','SUPERVISOR']}><Products /></ProtectedRoute>}
         />
-        <Route
-          path="/refill"
-          element={<ProtectedRoute allowedRoles={['ADMIN','SUPERVISOR','REFILL']}><Refill /></ProtectedRoute>}
-        />
 
         {/* HR Module - RRHH */}
         <Route
@@ -110,6 +119,40 @@ export default function AppRouter() {
         <Route
           path="/hr/payroll"
           element={<ProtectedRoute allowedRoles={['ADMIN', 'SUPERVISOR']}><PayrollPage /></ProtectedRoute>}
+        />
+
+        {/* Production Module */}
+        <Route
+          path="/production/oven"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'SUPERVISOR', 'PANADERO']}><OvenBatches /></ProtectedRoute>}
+        />
+        <Route
+          path="/production/distribution"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'SUPERVISOR']}><Distribution /></ProtectedRoute>}
+        />
+        <Route
+          path="/production/inventory"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'SUPERVISOR']}><BranchInventory /></ProtectedRoute>}
+        />
+
+        {/* Finance Module */}
+        <Route
+          path="/finance/dashboard"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'CONTADOR']}><FinanceDashboard /></ProtectedRoute>}
+        />
+        <Route
+          path="/finance/purchases"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'CONTADOR']}><SupplyPurchases /></ProtectedRoute>}
+        />
+        <Route
+          path="/finance/transactions"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'CONTADOR']}><Transactions /></ProtectedRoute>}
+        />
+
+        {/* Management Module - Gerencia */}
+        <Route
+          path="/management/dashboard"
+          element={<ProtectedRoute allowedRoles={['ADMIN']}><ManagementDashboard /></ProtectedRoute>}
         />
 
       </Route>

@@ -49,5 +49,25 @@ services:
     depends_on:
       - backend
 
+  datawarehouse:
+    build:
+      context: ./datawherehousing
+      dockerfile: Dockerfile
+    container_name: pastry_datawarehouse
+    restart: always
+    ports:
+      - "8501:8501"
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=dw_ventas_reservas
+    volumes:
+      - ./datawherehousing:/app
+    depends_on:
+      - db
+    command: ["sh", "-c", "streamlit run app.py --server.port 8501 --server.address 0.0.0.0 --server.enableCORS false"]
+
 volumes:
   mysql_data:

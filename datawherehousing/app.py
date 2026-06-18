@@ -1,11 +1,16 @@
+import os
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 from sqlalchemy import create_engine
 
-# Configuración de base de datos MySQL 
-# Se conecta al puerto 3307 de la máquina anfitriona (establecido en tu docker-compose)
-DB_URL = "mysql+pymysql://root:root@localhost:3307/dw_ventas_reservas"
+# Configuración de base de datos MySQL
+DB_HOST = os.getenv("DB_HOST", "localhost")
+DB_PORT = os.getenv("DB_PORT", "3307")
+DB_USER = os.getenv("DB_USER", "root")
+DB_PASSWORD = os.getenv("DB_PASSWORD", "root")
+DB_NAME = os.getenv("DB_NAME", "dw_ventas_reservas")
+DB_URL = f"mysql+pymysql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
 
 @st.cache_resource
 def get_engine():
