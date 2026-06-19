@@ -12,6 +12,9 @@ import Reports from '../pages/reports/Reports'
 import Products from '../pages/products/Products'
 import Refill from '../pages/refill/Refill'
 import Users from '../pages/users/Users'
+import Suppliers from '../pages/suppliers/Suppliers'
+import Restock from '../pages/restock/Restock'
+import Inventory from '../pages/inventory/Inventory'
 import SaleForm from '../pages/sales/SaleForm'
 import SaleDetail from '../pages/sales/SaleDetail'
 import OrdersPage from '../pages/orders/Orders'
@@ -147,6 +150,24 @@ export default function AppRouter() {
         <Route
           path="/finance/transactions"
           element={<ProtectedRoute allowedRoles={['ADMIN', 'CONTADOR']}><Transactions /></ProtectedRoute>}
+        />
+
+        {/* Suppliers Module - Proveedores */}
+        <Route
+          path="/suppliers"
+          element={<ProtectedRoute allowedRoles={['ADMIN']}><Suppliers /></ProtectedRoute>}
+        />
+
+        {/* Restock Module - Reabastecimiento */}
+        <Route
+          path="/restock"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'SUPERVISOR']}><Restock /></ProtectedRoute>}
+        />
+
+        {/* Inventory Module */}
+        <Route
+          path="/inventory"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'SUPERVISOR']}><Inventory /></ProtectedRoute>}
         />
 
         {/* Management Module - Gerencia */}

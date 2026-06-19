@@ -19,7 +19,9 @@ import {
   ArchiveBoxIcon,
   BanknotesIcon,
   ListBulletIcon,
-  PresentationChartBarIcon
+  PresentationChartBarIcon,
+  BuildingStorefrontIcon,
+  ClipboardDocumentListIcon
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../../hooks/useAuth'
 
@@ -41,7 +43,10 @@ const iconMap: Record<string, React.FC<{className?: string}>> = {
   '/hr/employees': BriefcaseIcon,
   '/hr/attendance': ClockIcon,
   '/hr/payroll': DocumentChartBarIcon,
-  '/hr/bonuses': GiftIcon
+  '/hr/bonuses': GiftIcon,
+  '/suppliers': BuildingStorefrontIcon,
+  '/restock': ClipboardDocumentListIcon,
+  '/inventory': ArchiveBoxIcon
 }
 
 const menu = [
@@ -53,6 +58,9 @@ const menu = [
   { label: 'Productos', path: '/products', roles: ['ADMIN', 'SUPERVISOR'] },
   { label: 'Rellenar', path: '/refill', roles: ['ADMIN', 'SUPERVISOR', 'REFILL'] },
   { label: 'Usuarios', path: '/users', roles: ['ADMIN'] },
+  { label: 'Proveedores', path: '/suppliers', roles: ['ADMIN'] },
+  { label: 'Reabastecimiento', path: '/restock', roles: ['ADMIN', 'SUPERVISOR'] },
+  { label: 'Inventario', path: '/inventory', roles: ['ADMIN', 'SUPERVISOR'] },
 ]
 
 // Submenu RRHH (Recursos Humanos)

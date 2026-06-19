@@ -26,6 +26,8 @@ services:
       - DB_USER=root
       - DB_PASSWORD=root
       - DB_NAME=Pastry
+      - JWT_SECRET=my-super-secret-key-change-in-production
+      - JWT_EXPIRES_IN=1d
     volumes:
       - ./PastryFloraBack:/app
       - /app/node_modules

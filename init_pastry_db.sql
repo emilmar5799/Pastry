@@ -384,6 +384,70 @@ INSERT INTO payroll (employee_id, pay_period_start, pay_period_end, base_salary,
 (@u_pan2, '2024-03-01', '2024-03-31', 2500.00, 0.00, 100.00, 2400.00, 'PENDING', NULL),
 (@u_deco, '2024-03-01', '2024-03-31', 2700.00, 50.00, 0.00, 2750.00, 'PAID', '2024-03-31');
 
+-- Tabla: restock_items (Reabastecimiento)
+CREATE TABLE `restock_items` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `code` varchar(50) DEFAULT NULL,
+  `item_name` varchar(200) NOT NULL,
+  `type` varchar(50) DEFAULT NULL,
+  `location` varchar(200) DEFAULT NULL,
+  `current_stock` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `min_stock` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `suggested_qty` decimal(10,2) DEFAULT NULL,
+  `responsible` varchar(200) DEFAULT NULL,
+  `status` varchar(50) DEFAULT 'Pendiente',
+  `date` date DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Tabla: inventory_items (Inventario)
+CREATE TABLE `inventory_items` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `product_name` varchar(200) NOT NULL,
+  `category` varchar(100) DEFAULT NULL,
+  `location` varchar(200) DEFAULT NULL,
+  `current_stock` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `min_stock` decimal(10,2) NOT NULL DEFAULT '0.00',
+  `unit` varchar(50) DEFAULT NULL,
+  `lot` varchar(100) DEFAULT NULL,
+  `expiration_date` date DEFAULT NULL,
+  `status` varchar(50) DEFAULT 'Disponible',
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Tabla: inventory_movements (Movimientos de inventario)
+CREATE TABLE `inventory_movements` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `item_id` int NOT NULL,
+  `type` enum('ENTRADA','SALIDA','TRANSFERENCIA') NOT NULL,
+  `quantity` decimal(10,2) NOT NULL,
+  `from_location` varchar(200) DEFAULT NULL,
+  `to_location` varchar(200) DEFAULT NULL,
+  `notes` text,
+  `registered_by` varchar(200) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `item_id` (`item_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Tabla: suppliers (Proveedores)
+CREATE TABLE `suppliers` (
+  `id` int NOT NULL AUTO_INCREMENT,
+  `name` varchar(200) NOT NULL,
+  `phone` varchar(30) DEFAULT NULL,
+  `email` varchar(150) DEFAULT NULL,
+  `main_supply` varchar(200) DEFAULT NULL,
+  `status` varchar(20) DEFAULT 'Activo',
+  `last_purchase` date DEFAULT NULL,
+  `rating` decimal(3,1) DEFAULT NULL,
+  `compliance` decimal(5,2) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 -- Insert default records for Sales to work properly
 INSERT INTO branches (name, address) VALUES ('Sucursal Central', 'Av. Principal 123'); 
 INSERT INTO customers (name, phone, email, ci) VALUES ('Cliente General', '00000000', 'cliente@general.com', '0000000'); 

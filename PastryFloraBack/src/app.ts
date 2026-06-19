@@ -17,6 +17,10 @@ import hrRoutes from './routes/hr.routes';
 import productionRoutes from './routes/production.routes';
 import financeRoutes from './routes/finance.routes';
 import managementRoutes from './routes/management.routes';
+import supplierRoutes from './routes/supplier.routes';
+import restockRoutes from './routes/restock.routes';
+import inventoryRoutes from './routes/inventory.routes';
+import supplyRoutes from './routes/supply.routes';
 
 const app = express();
 
@@ -66,6 +70,18 @@ app.use('/api/finance', financeRoutes);
 
 //  MANAGEMENT MODULE (GERENCIA)
 app.use('/api/management', managementRoutes);
+
+//  SUPPLIERS MODULE (ADMIN ONLY)
+app.use('/api/suppliers', supplierRoutes);
+
+//  SUPPLIES (dropdown list)
+app.use('/api/supplies', supplyRoutes);
+
+//  RESTOCK MODULE (ADMIN & SUPERVISOR)
+app.use('/api/restock', restockRoutes);
+
+//  INVENTORY MODULE (ADMIN & SUPERVISOR)
+app.use('/api/inventory', inventoryRoutes);
 
 //  Health check
 app.get('/health', (_, res) => {
