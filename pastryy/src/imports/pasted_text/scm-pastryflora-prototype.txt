@@ -1,0 +1,458 @@
+Actúa como diseñador UI/UX senior y crea un prototipo visual completo en Figma Maker para un sistema web SCM llamado “SCM PastryFlora”.
+
+Contexto:
+PastryFlora es una pastelería que trabaja con horno central, sucursales, proveedores, transportistas externos y eventos especiales. Ya existe un ERP, pero el nuevo SCM debe complementar ese ERP enfocándose en abastecimiento, compras, inventario multiubicación, producción, logística, trazabilidad, planificación de demanda, eventos, reportes y seguridad.
+
+Objetivo:
+Diseñar una plataforma SCM profesional, clara y fácil de usar que permita controlar toda la cadena de suministro, desde la solicitud de insumos hasta la entrega final del producto a una sucursal o evento.
+
+Estilo visual:
+Diseño moderno tipo dashboard empresarial, con identidad suave de pastelería. Debe verse como un sistema real y funcional para un proyecto universitario. Usar una estética limpia, ordenada y profesional.
+
+Paleta de colores:
+- Fondo principal: crema claro #FFF8F2
+- Color principal: carmesí suave #B85C7A
+- Color secundario: verde salvia #86A788
+- Tarjetas: blanco #FFFFFF
+- Texto principal: gris oscuro #2F2F2F
+- Texto secundario: gris medio #6B6B6B
+
+Estados visuales:
+- Activo o entregado: verde
+- Pendiente: amarillo
+- Crítico o retrasado: rojo suave
+- En proceso: azul suave
+
+Tipografía:
+Usar Inter o Poppins. Mantener títulos claros, tablas legibles, botones visibles y buena jerarquía visual.
+
+Formato:
+Crear pantallas desktop de 1440px. Todas deben tener sidebar lateral fijo, header superior, buscador, notificaciones, perfil de usuario, botones de acción, tablas con filtros, etiquetas de estado y tarjetas con bordes redondeados.
+
+Menú lateral:
+Inicio, Proveedores, Compras, Reabastecimiento, Inventario, Producción, Transporte, Eventos, Trazabilidad, Reportes, Usuarios y Roles, Configuración.
+
+Pantallas a diseñar:
+
+1. Login
+Crear una pantalla de inicio de sesión con:
+- Nombre “SCM PastryFlora”
+- Campo de usuario
+- Campo de contraseña
+- Botón “Iniciar sesión”
+- Opción “Recordarme”
+- Texto breve de seguridad
+- Fondo suave relacionado con pastelería, sin recargar
+
+2. Dashboard principal
+Crear una pantalla de resumen general para gerencia.
+Debe incluir tarjetas KPI:
+- Stock crítico
+- Compras pendientes
+- Solicitudes de reabastecimiento
+- Entregas de hoy
+- Eventos próximos
+- Cumplimiento de proveedores
+- Productos en tránsito
+- Nivel de inventario por ubicación
+
+Agregar:
+- Gráfico de barras de productos más despachados
+- Gráfico circular de estado de entregas
+- Línea de tendencia de demanda semanal
+- Tabla de alertas recientes
+
+Ejemplos de alertas:
+- Harina por debajo del stock mínimo
+- Pedido de proveedor pendiente
+- Entrega a evento en proceso
+- Ruta retrasada
+- Sucursal con baja disponibilidad
+
+3. Proveedores
+Diseñar la gestión de proveedores.
+Debe incluir:
+- Tabla de proveedores
+- Botón “Registrar proveedor”
+- Filtros por estado, insumo y cumplimiento
+- Buscador por nombre
+
+Columnas:
+- Nombre del proveedor
+- Teléfono
+- Correo
+- Insumo principal
+- Estado
+- Última compra
+- Calificación
+- Cumplimiento de entregas
+- Acciones
+
+Formulario de proveedor:
+- Nombre
+- Contacto
+- Teléfono
+- Correo
+- Dirección
+- Insumos que provee
+- Estado activo/inactivo
+- Observaciones
+
+Agregar evaluación de proveedor:
+- Calidad del producto
+- Puntualidad
+- Precio
+- Historial de entregas
+- Comentarios
+
+4. Compras
+Crear una pantalla para controlar órdenes de compra.
+Debe incluir:
+- Lista de órdenes de compra
+- Botón “Nueva orden de compra”
+- Estados: pendiente, enviada, confirmada, recibida, cancelada
+
+Columnas:
+- Código de orden
+- Proveedor
+- Fecha
+- Insumos solicitados
+- Total estimado
+- Estado
+- Responsable
+- Acciones
+
+Formulario de orden:
+- Proveedor
+- Insumos
+- Cantidad
+- Unidad de medida
+- Precio estimado
+- Fecha requerida
+- Observaciones
+- Botón “Generar orden”
+
+Mostrar comparación:
+- Cantidad solicitada
+- Cantidad recibida
+- Diferencia
+- Observación por daño, retraso o faltante
+
+5. Reabastecimiento
+Crear una pantalla para solicitudes de abastecimiento.
+Debe incluir:
+- Solicitudes automáticas por stock bajo
+- Solicitudes manuales desde producción o sucursal
+- Estados: generada, revisada, aprobada, rechazada, convertida en compra
+
+Columnas:
+- Código de solicitud
+- Producto o insumo
+- Ubicación solicitante
+- Stock actual
+- Stock mínimo
+- Cantidad sugerida
+- Responsable
+- Estado
+- Fecha
+
+Botones:
+- Aprobar solicitud
+- Rechazar solicitud
+- Convertir en orden de compra
+- Ver detalle
+
+Debe notarse que el SCM detecta stock bajo y genera una solicitud para compras.
+
+6. Inventario multiubicación
+Diseñar una pantalla para controlar inventario del horno central y sucursales.
+Filtros:
+- Ubicación: Horno Central, Sucursal Norte, Sucursal Centro, Sucursal Sur
+- Categoría: insumo, producto terminado, empaque, decoración
+
+Tabla:
+- Producto
+- Categoría
+- Ubicación
+- Stock actual
+- Stock mínimo
+- Unidad de medida
+- Lote
+- Fecha de vencimiento
+- Estado
+- Acciones
+
+Tarjetas:
+- Total de productos
+- Productos críticos
+- Productos próximos a vencer
+- Productos en tránsito
+
+Botones:
+- Registrar entrada
+- Registrar salida
+- Transferir entre ubicaciones
+- Ver historial
+
+Formulario de transferencia:
+- Producto
+- Ubicación origen
+- Ubicación destino
+- Cantidad
+- Responsable
+- Motivo
+- Fecha
+- Observaciones
+
+7. Producción
+Crear una pantalla para relacionar producción con inventario.
+Debe incluir:
+- Órdenes de producción
+- Productos a elaborar
+- Insumos necesarios
+- Disponibilidad de stock
+- Estado de producción
+
+Tabla:
+- Código de producción
+- Producto
+- Cantidad a producir
+- Fecha
+- Responsable
+- Estado
+- Insumos requeridos
+- Acciones
+
+Estados:
+- Programado
+- En producción
+- Terminado
+- Despachado
+
+Botón:
+- Registrar lote terminado
+
+Formulario de lote terminado:
+- Producto
+- Cantidad producida
+- Fecha
+- Responsable
+- Código de lote
+- Ubicación destino
+- Observaciones
+
+8. Transporte y logística
+Crear una pantalla para coordinar rutas, transportistas y entregas.
+Debe incluir:
+- Rutas programadas
+- Transportistas asignados
+- Productos en tránsito
+- Estado de entregas
+- Lista de entregas del día
+
+Tabla:
+- Código de traslado
+- Origen
+- Destino
+- Transportista
+- Fecha y hora
+- Producto
+- Cantidad
+- Estado
+- Acciones
+
+Estados:
+- Programado
+- En camino
+- Entregado
+- Retrasado
+- Cancelado
+
+Formulario de traslado:
+- Origen
+- Destino
+- Producto
+- Cantidad
+- Transportista
+- Fecha
+- Hora estimada
+- Observaciones
+
+Agregar una vista tipo timeline:
+Registrado, Asignado, En camino, Recibido, Confirmado.
+
+9. Eventos y pedidos especiales
+Diseñar una pantalla para eventos.
+Debe incluir:
+- Lista de eventos
+- Cliente
+- Pedido asociado
+- Productos requeridos
+- Fecha del evento
+- Lugar
+- Responsable
+- Transportista
+- Estado general
+
+Columnas:
+- Evento
+- Cliente
+- Fecha
+- Lugar
+- Producto principal
+- Estado de producción
+- Estado de transporte
+- Responsable
+- Acciones
+
+Estados:
+- Solicitado
+- Aprobado
+- En producción
+- Despachado
+- Entregado
+- Cerrado
+
+Detalle de evento:
+- Información del cliente
+- Productos solicitados
+- Insumos necesarios
+- Ruta de entrega
+- Responsable de armado
+- Observaciones
+- Confirmación de entrega
+
+10. Trazabilidad
+Crear una pantalla para rastrear productos.
+Buscador por:
+- Código de lote
+- Código de producto
+- Código de evento
+- Código de traslado
+
+Mostrar una línea de trazabilidad con:
+- Compra de insumos
+- Recepción de insumos
+- Ingreso a inventario
+- Producción
+- Lote terminado
+- Despacho
+- Transporte
+- Recepción en sucursal o evento
+- Confirmación final
+
+Cada paso debe mostrar:
+- Fecha
+- Responsable
+- Ubicación
+- Estado
+- Observaciones
+
+11. Reportes SCM
+Crear una pantalla gerencial con reportes.
+Debe incluir:
+- Stock actual por almacén
+- Pedidos pendientes y entregados
+- Proveedor con mejor cumplimiento
+- Tiempo promedio de entrega
+- Productos más despachados
+- Costos logísticos por evento
+- Rendimiento del horno
+- Productos con mayor rotación
+- Solicitudes aprobadas vs rechazadas
+
+Filtros:
+- Fecha inicio
+- Fecha fin
+- Ubicación
+- Proveedor
+- Estado
+- Tipo de reporte
+
+Botones:
+- Exportar PDF
+- Exportar Excel
+- Imprimir reporte
+
+12. Usuarios y roles
+Crear una pantalla para control de acceso.
+Roles:
+- Administrador
+- Encargado de compras
+- Encargado de producción
+- Encargado de inventario
+- Transportista
+- Gerente
+- Usuario de consulta
+
+Tabla:
+- Nombre
+- Correo
+- Rol
+- Estado
+- Último acceso
+- Acciones
+
+Permisos:
+- Ver proveedores
+- Crear compras
+- Aprobar solicitudes
+- Modificar inventario
+- Registrar transporte
+- Confirmar entrega
+- Ver reportes
+- Administrar usuarios
+
+13. Configuración y seguridad
+Diseñar pantalla de configuración.
+Debe incluir:
+- Parámetros de stock mínimo
+- Copias de seguridad
+- Auditoría del sistema
+- Intentos fallidos de inicio de sesión
+- Configuración de notificaciones
+- Seguridad de sesiones
+
+Auditoría:
+- Usuario
+- Acción realizada
+- Fecha
+- Módulo afectado
+- Descripción del cambio
+
+Seguridad:
+- Bloqueo por intentos fallidos
+- Tiempo de sesión
+- Notificaciones por cambios críticos
+- Respaldo automático
+
+Datos de ejemplo:
+Proveedores:
+- Molino San Pedro: harina
+- Lácteos Del Valle: mantequilla y crema
+- DulceMix: azúcar y decoraciones
+- Empaques Andinos: cajas y empaques
+
+Insumos:
+Harina, azúcar, mantequilla, crema, chocolate, frutilla, cajas de pastel, bases decorativas.
+
+Ubicaciones:
+Horno Central, Sucursal Norte, Sucursal Centro, Sucursal Sur, Evento externo.
+
+Transportistas:
+Transporte Rápido Express, Juan Pérez, Logística Valle.
+
+Eventos:
+Boda Salón Imperial, Cumpleaños Infantil, Evento Corporativo, Pedido Especial Torta Floral.
+
+Productos:
+Torta floral personalizada, cupcakes decorados, pastel de boda, cheesecake de frutilla, galletas decoradas.
+
+Reglas finales:
+- Mantener coherencia visual en todas las pantallas.
+- Usar componentes reutilizables: botones, tablas, tarjetas, modales, badges y formularios.
+- No usar Lorem Ipsum.
+- Usar datos realistas.
+- No sobrecargar las pantallas.
+- El diseño debe transmitir orden, control, trazabilidad y coordinación.
+- El prototipo debe verse listo para capturar e insertar en un documento Word académico.

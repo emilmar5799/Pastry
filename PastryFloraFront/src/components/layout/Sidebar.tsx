@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom'
-import { 
-  XMarkIcon, 
-  HomeIcon, 
+import {
+  XMarkIcon,
+  HomeIcon,
   ShoppingCartIcon,
   DocumentTextIcon,
   ChartBarIcon,
@@ -19,7 +19,9 @@ import {
   ArchiveBoxIcon,
   BanknotesIcon,
   ListBulletIcon,
-  PresentationChartBarIcon
+  PresentationChartBarIcon,
+  CalendarDaysIcon,
+  FingerPrintIcon
 } from '@heroicons/react/24/outline'
 import { useAuth } from '../../hooks/useAuth'
 
@@ -74,6 +76,13 @@ const financeMenu = [
   { label: 'Panel Financiero', path: '/finance/dashboard', roles: ['ADMIN', 'CONTADOR'], icon: BanknotesIcon },
   { label: 'Compras Insumos', path: '/finance/purchases', roles: ['ADMIN', 'CONTADOR'], icon: ShoppingCartIcon },
   { label: 'Transacciones', path: '/finance/transactions', roles: ['ADMIN', 'CONTADOR'], icon: ListBulletIcon },
+]
+
+// Submenu Cadena de Suministro (SCM)
+const scmMenu = [
+  { label: 'Transporte', path: '/scm/transport', roles: ['ADMIN', 'SUPERVISOR'], icon: TruckIcon },
+  { label: 'Eventos', path: '/scm/events', roles: ['ADMIN', 'SUPERVISOR'], icon: CalendarDaysIcon },
+  { label: 'Trazabilidad', path: '/scm/traceability', roles: ['ADMIN', 'SUPERVISOR'], icon: FingerPrintIcon },
 ]
 
 // Submenu Gerencia
@@ -251,6 +260,7 @@ export default function Sidebar({ isOpen, onClose }: Props) {
 
               {renderSubMenu('Recursos Humanos', hrMenu)}
               {renderSubMenu('Producción', productionMenu)}
+              {renderSubMenu('Cadena de Suministro', scmMenu)}
               {renderSubMenu('Finanzas', financeMenu)}
               {renderSubMenu('Gerencia', managementMenu)}
             </>

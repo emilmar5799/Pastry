@@ -38,6 +38,11 @@ import Transactions from '../pages/finance/Transactions'
 // Management Module
 import ManagementDashboard from '../pages/management/ManagementDashboard'
 
+// SCM Module (Cadena de Suministro)
+import Transport from '../pages/scm/Transport'
+import Events from '../pages/scm/Events'
+import Traceability from '../pages/scm/Traceability'
+
 import Login from '../pages/auth/Login'
 import NotFound from '../pages/NotFound'
 
@@ -153,6 +158,20 @@ export default function AppRouter() {
         <Route
           path="/management/dashboard"
           element={<ProtectedRoute allowedRoles={['ADMIN']}><ManagementDashboard /></ProtectedRoute>}
+        />
+
+        {/* SCM Module - Cadena de Suministro */}
+        <Route
+          path="/scm/transport"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'SUPERVISOR']}><Transport /></ProtectedRoute>}
+        />
+        <Route
+          path="/scm/events"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'SUPERVISOR']}><Events /></ProtectedRoute>}
+        />
+        <Route
+          path="/scm/traceability"
+          element={<ProtectedRoute allowedRoles={['ADMIN', 'SUPERVISOR']}><Traceability /></ProtectedRoute>}
         />
 
       </Route>

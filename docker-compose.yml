@@ -10,7 +10,10 @@ services:
       - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-      - ./init_pastry_db.sql:/docker-entrypoint-initdb.d/init_pastry_db.sql
+      - ./init_pastry_db.sql:/docker-entrypoint-initdb.d/01_init_pastry_db.sql
+      - ./new_tables.sql:/docker-entrypoint-initdb.d/02_new_tables.sql
+      - ./seed_new_modules.sql:/docker-entrypoint-initdb.d/03_seed_new_modules.sql
+      - ./scm_Anett.sql:/docker-entrypoint-initdb.d/04_scm_Anett.sql
 
   backend:
     build:
@@ -19,13 +22,16 @@ services:
     container_name: pastry_backend
     restart: always
     ports:
-      - "3000:3000"
+      - "3001:3000"
     environment:
       - DB_HOST=db
       - DB_PORT=3306
       - DB_USER=root
       - DB_PASSWORD=root
       - DB_NAME=Pastry
+      - JWT_SECRET=pastryflora_secret_key_2025
+      - JWT_EXPIRES_IN=1d
+      - PORT=3000
     volumes:
       - ./PastryFloraBack:/app
       - /app/node_modules
@@ -42,7 +48,7 @@ services:
     ports:
       - "5173:5173"
     environment:
-      - VITE_API_URL=http://localhost:3000/api
+      - VITE_API_URL=http://localhost:3001/api
     volumes:
       - ./PastryFloraFront:/app
       - /app/node_modules

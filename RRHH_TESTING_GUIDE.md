@@ -1,4 +1,4 @@
-# GUÍA DE PRUEBAS DEL MÓDULO RRHH
+\# GUÍA DE PRUEBAS DEL MÓDULO RRHH
 
 ## 🚀 Inicio Rápido
 
